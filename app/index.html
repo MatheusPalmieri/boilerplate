@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Boilerplate — dashboard admin com CRUD" />
+    <meta name="theme-color" content="#09090b" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <title>Boilerplate</title>
+
+    <style>
+      /* Splash-only vars — prefixadas para não conflitar com shadcn/ui */
+      #splash {
+        --s-bg:    #09090b;
+        --s-fg:    #fafafa;
+        --s-muted: #a1a1aa;
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background-color: var(--s-bg);
+        font-family: system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      #splash.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .splash-logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .splash-logo svg {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+      }
+
+      .splash-name {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+
+      .splash-name strong {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: var(--s-fg);
+      }
+
+      .splash-name span {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--s-muted);
+        margin-top: 3px;
+      }
+
+      .splash-dots {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .splash-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--s-muted);
+        animation: dot-pulse 1.4s ease-in-out infinite;
+        opacity: 0.3;
+      }
+
+      .splash-dots span:nth-child(2) { animation-delay: 0.2s; }
+      .splash-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes dot-pulse {
+        0%, 80%, 100% { opacity: 0.3; transform: scale(1); }
+        40%            { opacity: 1;   transform: scale(1.3); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash screen (removida quando o React monta) -->
+    <div id="splash" role="status" aria-label="Carregando Boilerplate">
+      <div class="splash-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="splash-logo-grad" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#splash-logo-grad)"/>
+          <path d="M20 9L30 14.5V25.5L20 31L10 25.5V14.5L20 9Z" stroke="white" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+          <path d="M20 20L30 14.5M20 20L10 14.5M20 20V31" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="splash-name">
+          <strong>Boilerplate</strong>
+          <span>Admin Dashboard</span>
+        </div>
+      </div>
+      <div class="splash-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <script>
+      // Remove o splash assim que o React inserir conteúdo no #root
+      const splash = document.getElementById("splash")
+      const root   = document.getElementById("root")
+
+      const observer = new MutationObserver(() => {
+        if (root.firstChild) {
+          splash.classList.add("hidden")
+          splash.addEventListener("transitionend", () => splash.remove(), { once: true })
+          observer.disconnect()
+        }
+      })
+
+      observer.observe(root, { childList: true })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base arredondada com gradiente -->
+  <rect width="40" height="40" rx="11" fill="url(#logo-grad)" />
+
+  <!-- Gráfico crescente — mesmo símbolo usado na logo do app -->
+  <polyline
+    points="9,28 16,20 22,24 31,13"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <circle cx="31" cy="13" r="2.5" fill="white" />
+</svg>
